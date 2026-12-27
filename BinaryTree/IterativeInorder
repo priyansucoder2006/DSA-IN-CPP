@@ -1,0 +1,51 @@
+/*
+struct Node
+{
+    int data;
+    struct Node* left;
+    struct Node* right;
+    
+    Node(int x){
+        data = x;
+        left = right = NULL;
+    }
+};
+*/
+
+class Solution {
+public:
+    vector<int> inOrder(Node* root) {
+        // code here
+        vector<int>ans;
+        stack<int>traverse;
+        stack<Node*>st;
+        if(!root){
+            return ans;
+        }
+        st.push(root);
+        traverse.push(0);
+        while(!st.empty()){
+            Node* temp=st.top();
+            st.pop();
+            int value=traverse.top();
+            traverse.pop();
+            if(value){
+           ans.push_back(temp->data);
+            }
+            else{
+                if(temp->right){
+                  st.push(temp->right);
+                  traverse.push(0);
+                }
+                st.push(temp);
+                traverse.push(1);
+                if(temp->left){
+                  st.push(temp->left);
+                  traverse.push(0);
+                }
+
+            }
+        }
+        return ans;
+    }
+};
