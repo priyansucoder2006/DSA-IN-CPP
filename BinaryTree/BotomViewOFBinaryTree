@@ -1,0 +1,52 @@
+/*
+struct Node
+{
+    int data;
+    Node* left;
+    Node* right;
+};
+*/
+class Solution {
+  public:
+  void find(Node *root,int &leftmost,int &rightmost,int position){
+    if(!root){
+        return;
+    }
+    leftmost=min(leftmost,position);
+    rightmost=max(rightmost,position);
+    find(root->left,leftmost,rightmost,position-1);
+    find(root->right,leftmost,rightmost,position+1);
+  }
+    vector <int> bottomView(Node *root) {
+        // Your Code Here
+        if(!root){
+            vector<int>ans;
+            return ans;
+        }
+        int leftmost=0;
+        int rightmost=0;
+        find(root,leftmost,rightmost,0);
+        vector<int>ans(rightmost-leftmost+1);
+        queue<Node*>q;
+        queue<int>position;
+        q.push(root);
+        position.push(0);
+        while(!q.empty()){
+            Node *temp=q.front();
+            q.pop();
+            int pos=position.front();
+            position.pop();
+            ans[pos-leftmost]=temp->data;
+            if(temp->left){
+                q.push(temp->left);
+                position.push(pos-1);
+            }
+              if(temp->right){
+                q.push(temp->right);
+                position.push(pos+1);
+            }
+        }
+        return ans;
+
+    }
+};
