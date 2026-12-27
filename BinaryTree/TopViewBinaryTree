@@ -1,0 +1,58 @@
+/*
+struct Node
+{
+    int data;
+    Node* left;
+    Node* right;
+};
+*/
+class Solution
+{
+    public:
+    //Function to return a list of nodes visible from the top view 
+    //from left to right in Binary Tree.
+   void search(Node* root,int &leftmost,int &rightmost,int position){
+    if(!root){return;}
+        leftmost=min(leftmost,position);
+        rightmost=max(rightmost,position);
+        search(root->left,leftmost,rightmost,position-1);
+        search(root->right,leftmost,rightmost,position+1);
+
+    }
+    vector<int> topView(Node *root)
+    {
+        //Your code here
+        if(!root){
+            return{} ;
+        }
+        int leftmost=0;
+        int rightmost=0;
+        search(root,leftmost,rightmost,0);
+        queue<Node*>q;
+        queue<int>position;
+        vector<int>ans(rightmost-leftmost+1);
+        vector<bool>traverse(rightmost-leftmost+1,0);
+        q.push(root);
+        position.push(0);
+        while(!q.empty()){
+            Node* temp=q.front();
+            q.pop();
+            int pos=position.front();
+            position.pop();
+            int index=pos-leftmost;
+            if(traverse[index]==0){
+                traverse[index]=1;
+            ans[index]=temp->data;
+            }
+            if(temp->left){
+                q.push(temp->left);
+                position.push(pos-1);
+            }
+            if(temp->right){
+                q.push(temp->right);
+                position.push(pos+1);
+            }
+        }
+        return ans;
+    }
+};
