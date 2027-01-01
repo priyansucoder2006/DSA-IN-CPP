@@ -1,0 +1,23 @@
+class Solution {
+public:
+void inorder(int &element,Node*root,int &k){
+    if(!root||k<0){
+        return;
+    }
+    inorder(element,root->left,k);
+    k--;
+    if(k==0){
+        element=root->data;
+        
+    }
+    inorder(element,root->right,k);
+}
+    int kthSmallest(Node* root, int k) {
+        // Your code here
+        int element=-1;
+
+        inorder(element,root,k);
+        return element;
+        
+    }
+};
