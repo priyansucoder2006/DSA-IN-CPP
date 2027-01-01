@@ -1,0 +1,10 @@
+bool inorder(TreeNode* root, long long min, long long max) {
+    if (!root) return true;
+    if (root->val <= min || root->val >= max) return false;
+    return inorder(root->left, min, root->val) &&
+           inorder(root->right, root->val, max);
+}
+
+bool isValidBST(TreeNode* root) {
+    return inorder(root, LLONG_MIN, LLONG_MAX);
+}
