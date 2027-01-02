@@ -1,0 +1,33 @@
+/*
+struct Node {
+    int data;
+    Node *left;
+    Node *right;
+
+    Node(int val) {
+        data = val;
+        left = right = NULL;
+    }
+};
+*/
+
+class Solution {
+public:
+void inorder(Node*root,int &prev,int &mindiff){
+    if(!root){
+        return;
+    }
+    inorder(root->left,prev,mindiff);
+    if(prev!=INT_MIN)
+    mindiff=min(mindiff,root->data-prev);
+    prev=root->data;
+    inorder(root->right,prev,mindiff);
+}
+    int minDiffInBST(Node* root) {
+        // Your code here
+       int prev=INT_MIN;
+       int mindiff=INT_MAX;
+        inorder(root,prev,mindiff);  
+        return mindiff;
+    }
+};
